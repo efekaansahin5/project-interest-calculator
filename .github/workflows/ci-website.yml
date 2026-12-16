@@ -1,0 +1,12 @@
+name: CI Website
+on: [push, pull_request]
+jobs:
+  website-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t interest:1.0 .
+      - run: |
+          python3 server.py &
+          sleep 3
+          sh test-web.sh

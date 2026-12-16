@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interest and Inflation</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 0 16px; }
+    input, button { display: block; width: 100%; box-sizing: border-box; margin: 4px 0 12px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Interest and Inflation</h1>
+  <label>Money <input id="money" value="1000"></label>
+  <label>Years <input id="years" value="10"></label>
+  <label>Interest rate (%) <input id="rate" value="8"></label>
+  <label>Inflation (%) <input id="inflation" value="3"></label>
+  <button onclick="calculate()">Calculate</button>
+  <pre id="result"></pre>
+  <script>
+    async function calculate() {
+      const params = new URLSearchParams();
+      for (const name of ["money", "years", "rate", "inflation"]) {
+        params.append(name, document.getElementById(name).value);
+      }
+      const response = await fetch("/calculate?" + params);
+      document.getElementById("result").textContent = await response.text();
+    }
+  </script>
+</body>
+</html>

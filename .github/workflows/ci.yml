@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t interest:1.0 .
+      - run: sh test.sh
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: kind
+      - run: kind load docker-image interest:1.0 --name kind
+      - run: kubectl apply -f Job.yaml
+      - run: kubectl wait --for=condition=complete job/interest-job --timeout=90s
+      - run: kubectl logs job/interest-job
+      - run: kubectl apply -f CronJob.yaml
