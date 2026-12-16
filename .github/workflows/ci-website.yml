@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: docker logout
       - run: docker build -t interest:1.0 .
       - run: |
           python3 server.py &
