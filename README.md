@@ -3,6 +3,9 @@
 This program shows how much money you have after some years with compound
 interest, and what that money is worth in today's prices.
 
+## Why I chose this topic
+I am very interested in investments and I wanted to see if savings really grow when prices also go up.
+
 ## How it works
 Every year:
 - money = money * (1 + rate / 100)
